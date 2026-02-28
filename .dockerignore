@@ -1,0 +1,36 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+docker-compose.yml
+compose.yml
+Dockerfile*
+.docker
+.dockerignore
+
+# Byte-compiled / optimized / DLL files
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+
+# ENV
+.python-version
+.venv
+.env*
+
+# Cache
+.ruff_cache
+
+# IDEA
+.idea
+.vscode/
+
+# Tools
+Makefile
+.pre-commit-config.yaml
+
+
+# Deploy
+deploy/

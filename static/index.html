@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>URL-Redirect</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+
+  <script>
+    (() => {
+      const KEY = "shortly_theme";
+      const saved = localStorage.getItem(KEY);
+      const system = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+      document.documentElement.dataset.theme = saved || system;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+
+<body>
+  <div class="bg">
+    <div class="noise"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <main class="wrap">
+    <header class="header">
+      <div class="logo">
+        <div class="logoText">
+          <div class="brand">URL-Redirect</div>
+          <div class="tagline">Сократи ссылку. Быстро. Красиво. Надёжно.</div>
+        </div>
+      </div>
+
+      <div class="headerActions">
+        <button id="themeToggle" class="ghost" type="button" aria-label="Переключить тему" title="Light / Dark">
+          <!-- Sun -->
+          <svg class="icon iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l-1.4-1.4M20.4 20.4 19 19M5 19l-1.4 1.4M20.4 3.6 19 5"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <!-- Moon -->
+          <svg class="icon iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 13.2A7.5 7.5 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"
+              stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <a class="ghost" href="/" title="Обновить">↻</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h1>Сократи ссылку</h1>
+      <p class="muted">Вставь длинный URL — получишь короткий код, который ведёт на оригинал.</p>
+
+      <form id="form" class="form">
+        <label class="field">
+          <span class="label">Оригинальная ссылка</span>
+          <div class="control">
+            <input
+              id="urlInput"
+              name="original_url"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="https://example.com/very/long/link"
+              required
+            />
+            <button id="submitBtn" class="btn" type="submit">
+              <span class="btnText">Сократить</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="hint" class="hint">Например: https://example.com/</div>
+        </label>
+      </form>
+
+      <div id="result" class="result hidden" role="status" aria-live="polite">
+  <div class="resultRow">
+    <div class="resultLabel">Короткая ссылка</div>
+    <div class="resultActions">
+      <button id="copyBtn" class="chip" type="button">Скопировать</button>
+      <a id="openBtn" class="chip" target="_blank" rel="noreferrer">Открыть</a>
+    </div>
+  </div>
+
+  <a id="shortLink" class="shortLink" target="_blank" rel="noreferrer"></a>
+
+
+  <div id="origLine" class="origLine"></div>
+  <div class="qrWrap">
+      <img id="qrImg" class="qrImg hidden" alt="QR-код" />
+      <div class="qrActions">
+        <a id="downloadQrBtn" class="chip hidden" download>Скачать QR</a>
+      </div>
+  </div>
+
+</div>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section class="card cardSecondary">
+      <div class="cardHead">
+        <h2>Последние</h2>
+        <button id="clearHistory" class="ghostSmall" type="button">Очистить</button>
+      </div>
+
+      <div id="history" class="history empty">
+        <div class="emptyState">
+          <div class="emptyTitle">Пока пусто</div>
+          <div class="emptyText">Сократи первую ссылку — здесь появится история.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footerLinks">
+        <span class="muted">Мои контакты:</span>
+        <a class="chip linkChip" href="https://github.com/Vovan671Code" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="chip linkChip" href="mailto:nestvdev@gmail.com">Email</a>
+      </div>
+
+    </footer>
+
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+
+  <script>
+    (() => {
+      const KEY = "shortly_theme";
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      if (!btn) return;
+
+      const setLabel = () => {
+        const t = root.dataset.theme || "light";
+        btn.setAttribute("aria-label", t === "dark" ? "Включить светлую тему" : "Включить тёмную тему");
+      };
+
+      const setTheme = (t) => {
+        root.dataset.theme = t;
+        localStorage.setItem(KEY, t);
+        setLabel();
+      };
+
+      setLabel();
+      btn.addEventListener("click", () => {
+        const cur = root.dataset.theme || "light";
+        setTheme(cur === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
+</body>
+</html>

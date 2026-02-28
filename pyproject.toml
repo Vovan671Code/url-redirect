@@ -1,0 +1,72 @@
+[project]
+name = "urlshortener"
+version = "0.0.1"
+description = "url shortener"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
+    "fastapi>=0.131.0",
+    "psycopg>=3.3.3",
+    "pydantic-settings>=2.13.1",
+    "qrcode>=8.2",
+    "sqlalchemy>=2.0.46",
+    "uvicorn>=0.41.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "ruff>=0.15.2",
+]
+
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+src = ["src"]
+exclude = ["alembic"]
+fix = true
+
+[tool.ruff.lint]
+fixable = ["I", "RUF022"]
+select = ["ALL"]
+
+ignore = [
+    "ANN",
+    "D100", # Missing docstring in public module
+    "D101", # Missing docstring in public class
+    "D102", # Missing docstring in public method
+    "D103", # Missing docstring in public function
+    "D104", # Missing docstring in public package
+    "D107", # Missing docstring in `__init__`
+    "D400", # First line should end with a period
+    "D415", # First line should end with a period, question mark, or exclamation point
+    "D404", # Error if first word is `This`
+    "D401", # First line of docstring should be in imperative mood
+    "TRY003", # Avoid specifying long messages outside the exception class
+    "COM812",
+    "D203",
+    "D212",
+    "EM101",  # Exception must not use a string literal, assign to variable first
+    "TD002",  # Missing author in TODO
+    "TD003",  # Missing issue link for this TODO
+    "FIX002",  # Line contains TODO, consider resolving the issue
+    "B904",  # Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+    "EM102",  # Exception must not use an f-string literal, assign to variable first
+    "TC002",  # Move third-party import into a type-checking block
+    "FBT002",  # Boolean default positional argument in function definition
+    "FBT001",  # Boolean-typed positional argument in function definition
+    "G004",  # Logging statement uses f-string
+    "Q000",
+    "Q003",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-args = 7

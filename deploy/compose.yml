@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: prod-url_redirect
+    shm_size: 1g
+    env_file:
+      - config/.env.prod
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: [ "CMD", "pg_isready" ]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  migrate:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+      target: production
+    container_name: prod-url_redirect-migrate
+    command: ["alembic", "-c", "src/alembic.ini", "upgrade", "head"]
+    env_file:
+      - config/.env.prod
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+      target: production
+    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "80"]
+    container_name: prod-url_redirect-app
+    hostname: url_redirect
+    env_file:
+      - config/.env.prod
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: always
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:80/healthz" ]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - proxy-network
+      - default
+
+networks:
+  proxy-network:
+    external: true
+
+volumes:
+  pgdata:
